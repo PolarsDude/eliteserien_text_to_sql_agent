@@ -81,6 +81,7 @@ Web Sources (FotMob, Transfermarkt)
 
 ## TODO
 
+- Rerun the lineup ingestion function so `raw_eliterserien_lineups_*` is refreshed after the latest scraper changes.
 - Scrape match statistics 
 - Evaluate JEV-based domain routing for the SQL agent. Route questions to
   domain-specific schema context (for example, goals/assists, league standings,
