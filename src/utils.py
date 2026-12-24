@@ -56,6 +56,39 @@ REQUEST_HEADERS = {
 SOFASCORE_EVENT_ID_PATTERN = re.compile(r"#id:(\d+)")
 FOTMOB_MATCH_ID_PATTERN = re.compile(r"#(\d+)(?::|$)")
 FOTMOB_ELITESERIEN_LEAGUE_ID = 59
+FOTMOB_ELITESERIEN_FIXTURES_URL = (
+    f"https://www.fotmob.com/leagues/{FOTMOB_ELITESERIEN_LEAGUE_ID}/fixtures/eliteserien"
+)
+FOTMOB_TICKER_URL = "https://data.fotmob.com/webcl/ltc/gsm/{match_id}_{language}.json.gz"
+FOTMOB_TICKER_TITLES = {
+    "G": {"key": "goal", "value": "Goal!"},
+    "OG": {"key": "owngoal", "value": "Own Goal!"},
+    "PG": {"key": "goal", "value": "Goal!"},
+    "PSG": {"key": "goal", "value": "Goal!"},
+    "AS": {"key": "assist_singular", "value": "Assist"},
+    "YC": {"key": "yellow_card", "value": "Yellow card"},
+    "RC": {"key": "red_card", "value": "Red Card!"},
+    "Y2C": {"key": "red_card", "value": "Red Card!"},
+}
+FOTMOB_TICKER_GOAL_CODES = {"G", "OG", "PG", "PSG"}
+FOTMOB_TICKER_YELLOW_CARD_CODES = {"YC"}
+FOTMOB_TICKER_RED_CARD_CODES = {"RC", "Y2C"}
+FOTMOB_TICKER_CATEGORY_BY_CODE = {
+    "AS": "assist",
+    "SI": "substitution",
+    "corner_taken": "corner",
+    "OFFSIDE": "offside",
+    "FK": "free_kick",
+    "highlight": "highlight",
+    "comment": "commentary",
+    "half_time summary": "summary_halftime",
+    "post_match summary": "summary_post_match",
+    "full time": "summary_fulltime",
+    "var": "var",
+    "PendingVAR": "var",
+    "PM": "penalty_missed",
+    "PS": "penalty_saved",
+}
 TEAM_NOISE_TOKENS = {
     "fk",
     "if",
@@ -597,27 +630,29 @@ def _extract_sofascore_event_id(match_url: str) -> int:
 def _fetch_fotmob_ticker_events(
     session: requests.Session,
     match_id: str,
-    team_names: list[str],
+    team_names: list[str] | None,
     language: str,
 ) -> list[dict[str, Any]]:
-    """Fetch and normalize the text events for one FotMob match."""
-    if len(team_names) != 2:
-        raise RuntimeError(f"Fant ikke begge lagene for FotMob-kamp {match_id}.")
-
-    ltc_url = (
-        "http://data.fotmob.com/webcl/ltc/gsm/"
-        f"{match_id}_{language}.json.gz"
-    )
+    """Fetch Norwegian or requested-language ticker events from FotMob's data host."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", language):
+        raise ValueError(f"Ugyldig FotMob-språkkode: {language!r}.")
     ticker_response = session.get(
-        "https://www.fotmob.com/api/data/ltc",
-        params={
-            "ltcUrl": ltc_url,
-            "teams": json.dumps(team_names, ensure_ascii=False),
-        },
+        FOTMOB_TICKER_URL.format(match_id=match_id, language=language),
         timeout=30,
     )
+    if ticker_response.status_code == 404 or (
+        ticker_response.status_code == 403 and "<Code>AccessDenied</Code>" in ticker_response.text
+    ):
+        teams = " / ".join(name for name in (team_names or []) if isinstance(name, str))
+        match_label = f"{match_id} ({teams})" if teams else match_id
+        print(f"FotMob har ikke kampreferat for kamp {match_label} på {language!r}.", file=sys.stderr)
+        return []
     ticker_response.raise_for_status()
-    ticker_payload = ticker_response.json()
+    try:
+        # Older ticker files are served as text/plain without a charset.
+        ticker_payload = json.loads(ticker_response.content.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise RuntimeError(f"Ugyldig FotMob ticker-respons for kamp {match_id}.") from error
     if ticker_payload is None:
         return []
     if not isinstance(ticker_payload, dict):
@@ -625,22 +660,99 @@ def _fetch_fotmob_ticker_events(
             f"Ugyldig FotMob ticker-respons for kamp {match_id}: forventet et objekt."
         )
 
-    ticker_events = ticker_payload.get("events")
+    ticker_events = ticker_payload.get("Events")
     if not isinstance(ticker_events, list):
         raise RuntimeError(f"Fant ikke hendelser i FotMob-responsen for kamp {match_id}.")
 
-    return [
-        {
-            "time": event.get("time"),
-            "type": event.get("type"),
-            "title": event.get("title"),
-            "text": event["text"].strip(),
-        }
-        for event in ticker_events
-        if isinstance(event, dict)
-        and isinstance(event.get("text"), str)
-        and event["text"].strip()
-    ]
+    def _parse_player(player: dict[str, Any] | None) -> tuple[int | None, str | None, int | None]:
+        if not isinstance(player, dict):
+            return (None, None, None)
+        player_id = player.get("Id")
+        player_name = player.get("Name")
+        player_team_id = player.get("TeamId")
+        return (
+            int(player_id) if isinstance(player_id, int) else None,
+            player_name if isinstance(player_name, str) and player_name.strip() else None,
+            int(player_team_id) if isinstance(player_team_id, int) else None,
+        )
+
+    def _event_category(event_code: str | None) -> str:
+        if event_code in FOTMOB_TICKER_GOAL_CODES:
+            return "goal"
+        if event_code in FOTMOB_TICKER_YELLOW_CARD_CODES:
+            return "yellow_card"
+        if event_code in FOTMOB_TICKER_RED_CARD_CODES:
+            return "red_card"
+        if event_code is None:
+            return "other"
+        return FOTMOB_TICKER_CATEGORY_BY_CODE.get(event_code, "other")
+
+    events: list[dict[str, Any]] = []
+    for event in ticker_events:
+        if not isinstance(event, dict):
+            continue
+        text = event.get("Description")
+        if not isinstance(text, str) or not text.strip():
+            continue
+        elapsed = event.get("Elapsed")
+        added = event.get("ElapsedPlus")
+        event_type = event.get("IncidentCode")
+        players = event.get("Players")
+        primary_player_id, primary_player_name, primary_player_team_id = _parse_player(
+            players[0] if isinstance(players, list) and players else None
+        )
+        secondary_player_id, secondary_player_name, secondary_player_team_id = _parse_player(
+            players[1] if isinstance(players, list) and len(players) > 1 else None
+        )
+        scorer_name = primary_player_name if event_type in FOTMOB_TICKER_GOAL_CODES else None
+        scorer_player_id = primary_player_id if event_type in FOTMOB_TICKER_GOAL_CODES else None
+        scorer_team_id = primary_player_team_id if event_type in FOTMOB_TICKER_GOAL_CODES else None
+        assist_name = primary_player_name if event_type == "AS" else None
+        assist_player_id = primary_player_id if event_type == "AS" else None
+        assist_team_id = primary_player_team_id if event_type == "AS" else None
+        carded_player_name = (
+            primary_player_name if event_type in FOTMOB_TICKER_YELLOW_CARD_CODES | FOTMOB_TICKER_RED_CARD_CODES else None
+        )
+        carded_player_id = (
+            primary_player_id if event_type in FOTMOB_TICKER_YELLOW_CARD_CODES | FOTMOB_TICKER_RED_CARD_CODES else None
+        )
+        carded_team_id = (
+            primary_player_team_id if event_type in FOTMOB_TICKER_YELLOW_CARD_CODES | FOTMOB_TICKER_RED_CARD_CODES else None
+        )
+        hometeam_event = event.get("HometeamEvent")
+        include_in_highlight = event.get("IncludeInHighlight")
+        events.append(
+            {
+                "time": {
+                    "main": f"{elapsed}\u200e\u2019\u200e" if isinstance(elapsed, int) and elapsed > 0 else None,
+                    "added": f"+{added}" if isinstance(added, int) and added > 0 else None,
+                },
+                "type": event_type,
+                "category": _event_category(event_type if isinstance(event_type, str) else None),
+                "title": FOTMOB_TICKER_TITLES.get(event_type) if isinstance(event_type, str) else None,
+                "scorer_name": scorer_name,
+                "scorer_player_id": scorer_player_id,
+                "scorer_team_id": scorer_team_id,
+                "assist_name": assist_name,
+                "assist_player_id": assist_player_id,
+                "assist_team_id": assist_team_id,
+                "carded_player_name": carded_player_name,
+                "carded_player_id": carded_player_id,
+                "carded_team_id": carded_team_id,
+                "primary_player_name": primary_player_name,
+                "primary_player_id": primary_player_id,
+                "primary_player_team_id": primary_player_team_id,
+                "secondary_player_name": secondary_player_name,
+                "secondary_player_id": secondary_player_id,
+                "secondary_player_team_id": secondary_player_team_id,
+                "is_home_team_event": hometeam_event if isinstance(hometeam_event, bool) else None,
+                "is_highlight_event": (
+                    include_in_highlight if isinstance(include_in_highlight, bool) else None
+                ),
+                "text": text.strip(),
+            }
+        )
+    return events
 
 
 def scrape_fotmob_match_report(
@@ -656,38 +768,46 @@ def scrape_fotmob_match_report(
     match_id = match_id_match.group(1)
 
     with requests.Session() as session:
-        session.headers.update({**REQUEST_HEADERS, "Accept": "application/json"})
-        details_response = session.get(
-            "https://www.fotmob.com/api/data/matchDetails",
-            params={"matchId": match_id},
-            timeout=30,
-        )
-        details_response.raise_for_status()
-        details = details_response.json()
-        teams = details.get("header", {}).get("teams", [])
-        team_names = [team.get("name") for team in teams if team.get("name")]
-        return _fetch_fotmob_ticker_events(session, match_id, team_names, language)
+        session.headers.update(REQUEST_HEADERS)
+        return _fetch_fotmob_ticker_events(session, match_id, None, language)
 
 
 def scrape_fotmob_eliteserien_results_for_year(
     year: int,
 ) -> list[dict[str, Any]]:
-    """Return finished Eliteserien results for one season year from FotMob."""
+    """Return finished results from FotMob's public fixtures page for one season."""
     if year < 1:
         raise ValueError("year må være et positivt årstall.")
 
     response = requests.get(
-        "https://www.fotmob.com/api/data/leagues",
-        params={
-            "id": FOTMOB_ELITESERIEN_LEAGUE_ID,
-            "ccode3": "NOR",
-            "season": year,
-        },
-        headers={**REQUEST_HEADERS, "Accept": "application/json"},
+        FOTMOB_ELITESERIEN_FIXTURES_URL,
+        params={"season": year, "group": "by-round"},
+        headers=REQUEST_HEADERS,
         timeout=30,
     )
     response.raise_for_status()
-    fixtures = response.json().get("fixtures", {}).get("allMatches")
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    script = soup.find("script", id="__NEXT_DATA__", type="application/json")
+    if script is None or script.string is None:
+        raise RuntimeError(f"Fant ikke kampdata for Eliteserien {year} på FotMobs kampoppsett-side.")
+    try:
+        page_data = json.loads(script.string)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(f"Ugyldig kampdata for Eliteserien {year} hos FotMob.") from error
+
+    props = page_data.get("props") if isinstance(page_data, dict) else None
+    page_props = props.get("pageProps") if isinstance(props, dict) else None
+    if not isinstance(page_props, dict):
+        raise RuntimeError(f"Fant ikke kampdata for Eliteserien {year} på FotMobs kampoppsett-side.")
+    details = page_props.get("details")
+    selected_season = details.get("selectedSeason") if isinstance(details, dict) else None
+    if selected_season is not None and str(selected_season) != str(year):
+        raise RuntimeError(
+            f"FotMob returnerte sesong {selected_season} i stedet for {year}."
+        )
+    fixtures_data = page_props.get("fixtures")
+    fixtures = fixtures_data.get("allMatches") if isinstance(fixtures_data, dict) else None
     if not isinstance(fixtures, list):
         raise RuntimeError(f"Fant ikke kampoppsett for Eliteserien {year} hos FotMob.")
 
@@ -752,7 +872,7 @@ def scrape_fotmob_eliteserien_match_reports_for_seasons(
         season_matches = scrape_fotmob_eliteserien_results_for_year(season_year)
 
         with requests.Session() as session:
-            session.headers.update({**REQUEST_HEADERS, "Accept": "application/json"})
+            session.headers.update(REQUEST_HEADERS)
             for match_index, match in enumerate(season_matches):
                 if match_index:
                     sleep(delay_seconds)
@@ -1912,7 +2032,7 @@ def scrape_eliteserien_lineups_for_season(
     snapshot_at = datetime.now(timezone.utc)
 
     with requests.Session() as session:
-        session.headers.update({**REQUEST_HEADERS, "Accept": "application/json"})
+        session.headers.update(REQUEST_HEADERS)
         for index, match in enumerate(matches):
             if index:
                 sleep(delay_seconds)
@@ -1923,14 +2043,33 @@ def scrape_eliteserien_lineups_for_season(
                 flush=True,
             )
             try:
-                response = session.get(
-                    "https://www.fotmob.com/api/data/matchDetails",
-                    params={"matchId": match["match_id"]},
+                page_response = session.get(
+                    match["report_url"],
                     timeout=timeout_seconds,
                 )
-                response.raise_for_status()
-                details = response.json()
+                page_response.raise_for_status()
+                soup = BeautifulSoup(page_response.text, "html.parser")
+                script = soup.find("script", id="__NEXT_DATA__", type="application/json")
+                if script is None or script.string is None:
+                    raise RuntimeError(
+                        f"Fant ikke FotMob kampdata for match {match['match_id']}."
+                    )
+                page_data = json.loads(script.string)
+                props = page_data.get("props") if isinstance(page_data, dict) else None
+                page_props = props.get("pageProps") if isinstance(props, dict) else None
+                if not isinstance(page_props, dict):
+                    raise RuntimeError(
+                        f"Ugyldig FotMob kampdata for match {match['match_id']}."
+                    )
+                details = {"content": page_props.get("content") or {}}
             except (requests.RequestException, ValueError) as error:
+                print(
+                    f"Skipping {match['home_team']} vs {match['away_team']} "
+                    f"({match['date']}): {error}",
+                    flush=True,
+                )
+                continue
+            except RuntimeError as error:
                 print(
                     f"Skipping {match['home_team']} vs {match['away_team']} "
                     f"({match['date']}): {error}",

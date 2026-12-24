@@ -42,6 +42,10 @@ uv run python src/ingest_data.py
 
 The script fetches and loads match results and goal-scorer rows for the configured current Eliteserien season. It requires the `data/brann.duckdb` file created in the previous step. Other datasets, including FotMob goal contributions and lineups, are ingested from their corresponding cells in `ingest_data.ipynb`.
 
+The FotMob results cell in `ingest_data.ipynb` reads the public fixtures page at `https://www.fotmob.com/leagues/59/fixtures/eliteserien?season=2026&group=by-round`; replace `2026` to select another season. It stores finished matches only. If the notebook was already running when the scraper changed, restart the kernel before rerunning the import and ingestion cells.
+
+The FotMob match-report cell uses the fixture match IDs to fetch Norwegian ticker commentary from `data.fotmob.com`. Matches without a Norwegian ticker are reported in the notebook output and do not prevent other matches in the season from being saved. The saved rows include `event_type`/`event_category`, `event_title` (`key`/`value`), event timing, and player columns for scorer/assist/card plus primary and secondary players when FotMob provides player references.
+
 ### 4. Run dbt Transformations
 ```bash
 cd dbt
