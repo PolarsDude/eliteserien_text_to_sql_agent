@@ -46,6 +46,17 @@ The FotMob results cell in `ingest_data.ipynb` reads the public fixtures page at
 
 The FotMob match-report cell uses the fixture match IDs to fetch Norwegian ticker commentary from `data.fotmob.com`. Matches without a Norwegian ticker are reported in the notebook output and do not prevent other matches in the season from being saved. The saved rows include `event_type`/`event_category`, `event_title` (`key`/`value`), event timing, and player columns for scorer/assist/card plus primary and secondary players when FotMob provides player references.
 
+For Transfermarkt squad history (all Eliteserien clubs, seasons 2021-2026), run:
+```bash
+uv run python -m src.ingest_squads
+```
+This writes:
+- `data/eliteserien_squads_2021_2026.parquet`
+- `data/eliteserien_squads_2021_2026.csv`
+- DuckDB table `raw_eliteserien_squads_2021_2026` in `data/brann.duckdb`
+
+The squad dataset includes `season`, `team_name`, `player_name`, `date_of_birth`, `contract_until`, and market value (`market_value_text`, `market_value_eur`).
+
 ### 4. Run dbt Transformations
 ```bash
 cd dbt

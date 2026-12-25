@@ -2595,5 +2595,34 @@ def scrape_eliteserien_squads_for_season(
     return all_rows
 
 
+def scrape_eliteserien_squads_for_seasons(
+    seasons: list[tuple[int, int | None]],
+    delay_seconds: float = 2.0,
+    season_delay_seconds: float = 2.0,
+    timeout_seconds: int = 30,
+) -> list[dict[str, Any]]:
+    """Return squad data for all Eliteserien clubs across several seasons."""
+    if delay_seconds < 0 or season_delay_seconds < 0:
+        raise ValueError("Forsinkelse kan ikke være negativ.")
+    if timeout_seconds <= 0:
+        raise ValueError("timeout_seconds må være større enn 0.")
+
+    all_rows: list[dict[str, Any]] = []
+    for index, (season_id, year) in enumerate(seasons):
+        if index:
+            sleep(season_delay_seconds)
+        season_year = year if year is not None else season_id + 1
+        print(f"Fetching squads for season {season_year} (ID: {season_id})...", flush=True)
+
+        season_rows = scrape_eliteserien_squads_for_season(
+            season_id=season_id,
+            delay_seconds=delay_seconds,
+            timeout_seconds=timeout_seconds,
+        )
+        all_rows.extend({**row, "season": season_year} for row in season_rows)
+
+    return all_rows
+
+
 
 
