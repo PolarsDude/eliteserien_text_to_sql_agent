@@ -22795,3 +22795,729 @@ parsing.
 [0m21:26:50.628003 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002BCB21B5AF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002BCB2A2EC30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002BCB413EFF0>]}
 [0m21:26:50.628255 [debug] [MainThread]: Flushing usage events
 [0m21:26:51.395508 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:01:26.521583 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000152726FE3C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001526FDA2710>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001527623B890>]}
+
+
+============================== 13:01:26.554717 | 68f5d879-8371-46fa-bbdd-aa9be5f1da32 ==============================
+[0m13:01:26.554717 [info ] [MainThread]: Running with dbt=1.12.3
+[0m13:01:26.555227 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\yafee\\eliteserien_text_to_sql_agent\\dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt run --select fct_matches', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'C:\\Users\\yafee\\eliteserien_text_to_sql_agent\\dbt\\logs'}
+[0m13:01:26.660824 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `data-paths` config has been renamed to `seed-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m13:01:26.661368 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '68f5d879-8371-46fa-bbdd-aa9be5f1da32', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015275EED5B0>]}
+[0m13:01:26.754555 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '68f5d879-8371-46fa-bbdd-aa9be5f1da32', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000152769E3130>]}
+[0m13:01:26.803980 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '68f5d879-8371-46fa-bbdd-aa9be5f1da32', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015276221050>]}
+[0m13:01:26.808651 [info ] [MainThread]: Registered adapter: duckdb=1.11.0
+[0m13:01:26.941912 [debug] [MainThread]: checksum: 80b00f1ba526a3c10dfbb02f3754322b76848acb57f644269a7fe34e785746b8, vars: {}, profile: brann_analytics, target: dev, version: 1.12.3
+[0m13:01:27.050132 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m13:01:27.050445 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m13:01:27.050590 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m13:01:27.056715 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '68f5d879-8371-46fa-bbdd-aa9be5f1da32', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015276D05C70>]}
+[0m13:01:27.120622 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\manifest.json
+[0m13:01:27.122953 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\semantic_manifest.json
+[0m13:01:27.182310 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\osi_document.json
+[0m13:01:27.225236 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '68f5d879-8371-46fa-bbdd-aa9be5f1da32', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015276F13930>]}
+[0m13:01:27.225620 [info ] [MainThread]: Found 6 models, 13 sources, 501 macros
+[0m13:01:27.225919 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '68f5d879-8371-46fa-bbdd-aa9be5f1da32', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015276F9BEE0>]}
+[0m13:01:27.226936 [info ] [MainThread]: 
+[0m13:01:27.227183 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m13:01:27.227397 [info ] [MainThread]: 
+[0m13:01:27.227805 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m13:01:27.228498 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_brann'
+[0m13:01:27.537336 [debug] [ThreadPool]: Using duckdb connection "list_brann"
+[0m13:01:27.537639 [debug] [ThreadPool]: On list_brann: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "list_brann"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"brann"'
+    
+  
+  
+[0m13:01:27.537789 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:01:27.555515 [debug] [ThreadPool]: SQL status: OK in 0.018 seconds
+[0m13:01:27.556477 [debug] [ThreadPool]: On list_brann: Close
+[0m13:01:27.557019 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_brann, now create_brann_main)
+[0m13:01:27.557339 [debug] [ThreadPool]: Creating schema "database: "brann"
+schema: "main"
+"
+[0m13:01:27.561483 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:01:27.561708 [debug] [ThreadPool]: On create_brann_main: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "create_brann_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='brann'
+        and type != 'duckdb'
+    
+  
+[0m13:01:27.561890 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:01:27.562949 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m13:01:27.563725 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:01:27.563883 [debug] [ThreadPool]: On create_brann_main: BEGIN
+[0m13:01:27.564156 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:01:27.564296 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:01:27.564411 [debug] [ThreadPool]: On create_brann_main: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "create_brann_main"} */
+
+    
+    
+        create schema if not exists "brann"."main"
+    
+[0m13:01:27.565596 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m13:01:27.566065 [debug] [ThreadPool]: On create_brann_main: COMMIT
+[0m13:01:27.566206 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:01:27.566320 [debug] [ThreadPool]: On create_brann_main: COMMIT
+[0m13:01:27.566541 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:01:27.566687 [debug] [ThreadPool]: On create_brann_main: Close
+[0m13:01:27.570019 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_brann_main'
+[0m13:01:27.572905 [debug] [ThreadPool]: Using duckdb connection "list_brann_main"
+[0m13:01:27.573092 [debug] [ThreadPool]: On list_brann_main: BEGIN
+[0m13:01:27.573217 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:01:27.573506 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:01:27.573653 [debug] [ThreadPool]: Using duckdb connection "list_brann_main"
+[0m13:01:27.573781 [debug] [ThreadPool]: On list_brann_main: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "list_brann_main"} */
+select
+      'brann' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'brann'
+  
+[0m13:01:27.577326 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m13:01:27.578219 [debug] [ThreadPool]: On list_brann_main: ROLLBACK
+[0m13:01:27.578503 [debug] [ThreadPool]: On list_brann_main: Close
+[0m13:01:27.579949 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '68f5d879-8371-46fa-bbdd-aa9be5f1da32', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015276EC1850>]}
+[0m13:01:27.580236 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:01:27.580375 [debug] [MainThread]: On master: BEGIN
+[0m13:01:27.580486 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:01:27.580759 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:01:27.580911 [debug] [MainThread]: On master: COMMIT
+[0m13:01:27.581025 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:01:27.581131 [debug] [MainThread]: On master: COMMIT
+[0m13:01:27.581337 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:01:27.581471 [debug] [MainThread]: On master: Close
+[0m13:01:27.587407 [debug] [Thread-1 (]: Began running node model.brann_analytics.fct_matches
+[0m13:01:27.587752 [info ] [Thread-1 (]: 1 of 1 START sql table model main.fct_matches .................................. [RUN]
+[0m13:01:27.588192 [debug] [Thread-1 (]: Acquiring new duckdb connection 'model.brann_analytics.fct_matches'
+[0m13:01:27.588389 [debug] [Thread-1 (]: Began compiling node model.brann_analytics.fct_matches
+[0m13:01:27.595447 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_matches"
+[0m13:01:27.595779 [debug] [Thread-1 (]: On model.brann_analytics.fct_matches: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.fct_matches"} */
+
+    
+    select table_name
+    from information_schema.tables
+    where table_schema = 'main'
+      and table_name like 'raw_eliteserien_results_%'
+    order by table_name
+
+  
+[0m13:01:27.595968 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m13:01:27.598395 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m13:01:27.599283 [debug] [Thread-1 (]: Writing injected SQL for node "model.brann_analytics.fct_matches"
+[0m13:01:27.599991 [debug] [Thread-1 (]: Began executing node model.brann_analytics.fct_matches
+[0m13:01:27.627596 [debug] [Thread-1 (]: Writing runtime sql for node "model.brann_analytics.fct_matches"
+[0m13:01:27.628533 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_matches"
+[0m13:01:27.628803 [debug] [Thread-1 (]: On model.brann_analytics.fct_matches: BEGIN
+[0m13:01:27.629229 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m13:01:27.629401 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_matches"
+[0m13:01:27.629559 [debug] [Thread-1 (]: On model.brann_analytics.fct_matches: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.fct_matches"} */
+
+    
+
+    create  table
+      "brann"."main"."fct_matches__dbt_tmp"
+  
+    
+    as (
+      
+
+-- Match results with parsed goals and winner information
+-- Each row is one match with home and away team stats
+-- Raw results live in one table per season (raw_eliteserien_results_<season>)
+
+with raw_eliteserien_results as (
+   
+
+
+
+
+
+    
+    
+
+
+
+
+
+select * from "raw_eliteserien_results_2021"
+union all by name
+
+select * from "raw_eliteserien_results_2022"
+union all by name
+
+select * from "raw_eliteserien_results_2023"
+union all by name
+
+select * from "raw_eliteserien_results_2024"
+union all by name
+
+select * from "raw_eliteserien_results_2025"
+union all by name
+
+select * from "raw_eliteserien_results_2026"
+
+
+
+
+)
+
+select
+    season,
+    date,
+    matchday,
+    home_team,
+    away_team,
+    result,
+    cast(split_part(result, ':', 1) as integer) as home_goals,
+    cast(split_part(result, ':', 2) as integer) as away_goals,
+    -- Determine match winner
+    case
+        when home_goals > away_goals then 'home_team'
+        when away_goals > home_goals then 'away_team'
+        else 'draw'
+    end as winner,
+    snapshot_at,
+    ingested_at
+from raw_eliteserien_results
+order by season, date, matchday
+    );
+    
+  
+[0m13:01:27.643518 [debug] [Thread-1 (]: SQL status: OK in 0.014 seconds
+[0m13:01:27.647227 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_matches"
+[0m13:01:27.647488 [debug] [Thread-1 (]: On model.brann_analytics.fct_matches: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.fct_matches"} */
+alter table "brann"."main"."fct_matches__dbt_tmp" rename to "fct_matches"
+[0m13:01:27.649086 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m13:01:27.658389 [debug] [Thread-1 (]: On model.brann_analytics.fct_matches: COMMIT
+[0m13:01:27.658718 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_matches"
+[0m13:01:27.658879 [debug] [Thread-1 (]: On model.brann_analytics.fct_matches: COMMIT
+[0m13:01:27.662370 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m13:01:27.665576 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_matches"
+[0m13:01:27.665819 [debug] [Thread-1 (]: On model.brann_analytics.fct_matches: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.fct_matches"} */
+
+      drop table if exists "brann"."main"."fct_matches__dbt_backup" cascade
+    
+[0m13:01:27.666569 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m13:01:27.668049 [debug] [Thread-1 (]: On model.brann_analytics.fct_matches: Close
+[0m13:01:27.670196 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '68f5d879-8371-46fa-bbdd-aa9be5f1da32', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015272C07C20>]}
+[0m13:01:27.670669 [info ] [Thread-1 (]: 1 of 1 OK created sql table model main.fct_matches ............................. [[32mOK[0m in 0.08s]
+[0m13:01:27.671141 [debug] [Thread-1 (]: Finished running node model.brann_analytics.fct_matches
+[0m13:01:27.672179 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:01:27.672372 [debug] [MainThread]: On master: BEGIN
+[0m13:01:27.672501 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m13:01:27.672893 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:01:27.673044 [debug] [MainThread]: On master: COMMIT
+[0m13:01:27.673161 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:01:27.673269 [debug] [MainThread]: On master: COMMIT
+[0m13:01:27.673487 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:01:27.673624 [debug] [MainThread]: On master: Close
+[0m13:01:27.673823 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:01:27.673938 [debug] [MainThread]: Connection 'create_brann_main' was properly closed.
+[0m13:01:27.674034 [debug] [MainThread]: Connection 'list_brann_main' was properly closed.
+[0m13:01:27.674128 [debug] [MainThread]: Connection 'model.brann_analytics.fct_matches' was properly closed.
+[0m13:01:27.674260 [info ] [MainThread]: 
+[0m13:01:27.674520 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 0.45 seconds (0.45s).
+[0m13:01:27.675089 [debug] [MainThread]: Command end result
+[0m13:01:27.694052 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\manifest.json
+[0m13:01:27.696799 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\semantic_manifest.json
+[0m13:01:27.703372 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\osi_document.json
+[0m13:01:27.711181 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\run_results.json
+[0m13:01:27.711734 [info ] [MainThread]: 
+[0m13:01:27.712379 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:01:27.712784 [info ] [MainThread]: 
+[0m13:01:27.713205 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m13:01:27.713773 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- ConfigDataPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m13:01:27.714745 [debug] [MainThread]: Command `dbt run` succeeded at 13:01:27.714633 after 1.31 seconds
+[0m13:01:27.715072 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001526E9AFA70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015276F63140>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015271CC3D50>]}
+[0m13:01:27.715376 [debug] [MainThread]: Flushing usage events
+[0m13:01:29.208060 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:45:55.777918 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A0E46BA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001909E731310>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A381F890>]}
+
+
+============================== 13:45:55.780987 | 96dae978-6c6b-4d79-a963-dd9ef6370798 ==============================
+[0m13:45:55.780987 [info ] [MainThread]: Running with dbt=1.12.3
+[0m13:45:55.781452 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\yafee\\eliteserien_text_to_sql_agent\\dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt run --select fct_league_standings', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\yafee\\eliteserien_text_to_sql_agent\\dbt\\logs'}
+[0m13:45:55.852805 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `data-paths` config has been renamed to `seed-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m13:45:55.853600 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '96dae978-6c6b-4d79-a963-dd9ef6370798', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A3D116E0>]}
+[0m13:45:55.938296 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '96dae978-6c6b-4d79-a963-dd9ef6370798', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A3E3E470>]}
+[0m13:45:55.987547 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '96dae978-6c6b-4d79-a963-dd9ef6370798', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A3CC6750>]}
+[0m13:45:55.989510 [info ] [MainThread]: Registered adapter: duckdb=1.11.0
+[0m13:45:56.139713 [debug] [MainThread]: checksum: 80b00f1ba526a3c10dfbb02f3754322b76848acb57f644269a7fe34e785746b8, vars: {}, profile: brann_analytics, target: dev, version: 1.12.3
+[0m13:45:56.213771 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 1 files changed.
+[0m13:45:56.214226 [debug] [MainThread]: Partial parsing: added file: brann_analytics://tests\fct_matches_latest_fixture.sql
+[0m13:45:56.214476 [debug] [MainThread]: Partial parsing: updated file: brann_analytics://models\marts\fct_matches.sql
+[0m13:45:56.627821 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '96dae978-6c6b-4d79-a963-dd9ef6370798', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A37919A0>]}
+[0m13:45:56.684128 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\manifest.json
+[0m13:45:56.686543 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\semantic_manifest.json
+[0m13:45:56.697778 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\osi_document.json
+[0m13:45:56.704551 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '96dae978-6c6b-4d79-a963-dd9ef6370798', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A58CD390>]}
+[0m13:45:56.704860 [info ] [MainThread]: Found 6 models, 1 test, 13 sources, 501 macros
+[0m13:45:56.705503 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '96dae978-6c6b-4d79-a963-dd9ef6370798', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A591FA00>]}
+[0m13:45:56.706842 [info ] [MainThread]: 
+[0m13:45:56.707339 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m13:45:56.707611 [info ] [MainThread]: 
+[0m13:45:56.708035 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m13:45:56.708762 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_brann'
+[0m13:45:56.742845 [debug] [ThreadPool]: Using duckdb connection "list_brann"
+[0m13:45:56.743173 [debug] [ThreadPool]: On list_brann: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "list_brann"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"brann"'
+    
+  
+  
+[0m13:45:56.743340 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:45:56.756779 [debug] [ThreadPool]: SQL status: OK in 0.013 seconds
+[0m13:45:56.757716 [debug] [ThreadPool]: On list_brann: Close
+[0m13:45:56.758523 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_brann, now create_brann_main)
+[0m13:45:56.759081 [debug] [ThreadPool]: Creating schema "database: "brann"
+schema: "main"
+"
+[0m13:45:56.763810 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:45:56.764009 [debug] [ThreadPool]: On create_brann_main: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "create_brann_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='brann'
+        and type != 'duckdb'
+    
+  
+[0m13:45:56.764148 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:45:56.764753 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m13:45:56.765408 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:45:56.765561 [debug] [ThreadPool]: On create_brann_main: BEGIN
+[0m13:45:56.765818 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:45:56.765959 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:45:56.766074 [debug] [ThreadPool]: On create_brann_main: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "create_brann_main"} */
+
+    
+    
+        create schema if not exists "brann"."main"
+    
+[0m13:45:56.766399 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:45:56.766803 [debug] [ThreadPool]: On create_brann_main: COMMIT
+[0m13:45:56.766942 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:45:56.767056 [debug] [ThreadPool]: On create_brann_main: COMMIT
+[0m13:45:56.767272 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:45:56.767417 [debug] [ThreadPool]: On create_brann_main: Close
+[0m13:45:56.770747 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_brann_main'
+[0m13:45:56.773450 [debug] [ThreadPool]: Using duckdb connection "list_brann_main"
+[0m13:45:56.773634 [debug] [ThreadPool]: On list_brann_main: BEGIN
+[0m13:45:56.773761 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:45:56.774115 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:45:56.774273 [debug] [ThreadPool]: Using duckdb connection "list_brann_main"
+[0m13:45:56.774397 [debug] [ThreadPool]: On list_brann_main: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "list_brann_main"} */
+select
+      'brann' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'brann'
+  
+[0m13:45:56.776927 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m13:45:56.777710 [debug] [ThreadPool]: On list_brann_main: ROLLBACK
+[0m13:45:56.778008 [debug] [ThreadPool]: On list_brann_main: Close
+[0m13:45:56.779401 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '96dae978-6c6b-4d79-a963-dd9ef6370798', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A59199D0>]}
+[0m13:45:56.779681 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:45:56.779811 [debug] [MainThread]: On master: BEGIN
+[0m13:45:56.779920 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:45:56.780198 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:45:56.780340 [debug] [MainThread]: On master: COMMIT
+[0m13:45:56.780453 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:45:56.780556 [debug] [MainThread]: On master: COMMIT
+[0m13:45:56.780746 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:45:56.780885 [debug] [MainThread]: On master: Close
+[0m13:45:56.783340 [debug] [Thread-1 (]: Began running node model.brann_analytics.fct_league_standings
+[0m13:45:56.783629 [info ] [Thread-1 (]: 1 of 1 START sql table model main.fct_league_standings ......................... [RUN]
+[0m13:45:56.784049 [debug] [Thread-1 (]: Acquiring new duckdb connection 'model.brann_analytics.fct_league_standings'
+[0m13:45:56.784240 [debug] [Thread-1 (]: Began compiling node model.brann_analytics.fct_league_standings
+[0m13:45:56.790925 [debug] [Thread-1 (]: Writing injected SQL for node "model.brann_analytics.fct_league_standings"
+[0m13:45:56.791772 [debug] [Thread-1 (]: Began executing node model.brann_analytics.fct_league_standings
+[0m13:45:56.819037 [debug] [Thread-1 (]: Writing runtime sql for node "model.brann_analytics.fct_league_standings"
+[0m13:45:56.820176 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_league_standings"
+[0m13:45:56.820509 [debug] [Thread-1 (]: On model.brann_analytics.fct_league_standings: BEGIN
+[0m13:45:56.820706 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m13:45:56.821459 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m13:45:56.821662 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_league_standings"
+[0m13:45:56.821883 [debug] [Thread-1 (]: On model.brann_analytics.fct_league_standings: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.fct_league_standings"} */
+
+    
+
+    create  table
+      "brann"."main"."fct_league_standings__dbt_tmp"
+  
+    
+    as (
+      
+
+-- League standings after each matchday
+-- Shows cumulative points, goals, and position for each team
+
+with matches as (
+    select * from "brann"."main"."fct_matches"
+),
+
+-- Split each match into two rows (one per team)
+home as (
+    select
+        season,
+        matchday,
+        home_team as team,
+        home_goals as goals_for,
+        away_goals as goals_against,
+        case
+            when home_goals > away_goals then 3
+            when home_goals = away_goals then 1
+            else 0
+        end as points
+    from matches
+),
+
+away as (
+    select
+        season,
+        matchday,
+        away_team as team,
+        away_goals as goals_for,
+        home_goals as goals_against,
+        case
+            when away_goals > home_goals then 3
+            when away_goals = home_goals then 1
+            else 0
+        end as points
+    from matches
+),
+
+all_results as (
+    select * from home
+    union all
+    select * from away
+),
+
+-- Cumulative stats per team per matchday
+standings as (
+    select
+        season,
+        matchday,
+        team,
+        sum(points) over (partition by season, team order by matchday) as total_points,
+        sum(goals_for) over (partition by season, team order by matchday) as total_goals_for,
+        sum(goals_against) over (partition by season, team order by matchday) as total_goals_against,
+        (sum(goals_for) over (partition by season, team order by matchday)) -
+        (sum(goals_against) over (partition by season, team order by matchday)) as goal_difference
+    from all_results
+),
+
+-- Add table position
+final as (
+    select
+        season,
+        matchday,
+        team,
+        total_points,
+        total_goals_for,
+        total_goals_against,
+        goal_difference,
+        row_number() over (partition by season, matchday order by total_points desc, goal_difference desc) as position
+    from standings
+)
+
+select * from final
+order by season desc, matchday desc, position
+    );
+    
+  
+[0m13:45:56.837874 [debug] [Thread-1 (]: SQL status: OK in 0.016 seconds
+[0m13:45:56.841514 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_league_standings"
+[0m13:45:56.841760 [debug] [Thread-1 (]: On model.brann_analytics.fct_league_standings: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.fct_league_standings"} */
+alter table "brann"."main"."fct_league_standings__dbt_tmp" rename to "fct_league_standings"
+[0m13:45:56.842267 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m13:45:56.850239 [debug] [Thread-1 (]: On model.brann_analytics.fct_league_standings: COMMIT
+[0m13:45:56.850502 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_league_standings"
+[0m13:45:56.850673 [debug] [Thread-1 (]: On model.brann_analytics.fct_league_standings: COMMIT
+[0m13:45:56.857737 [debug] [Thread-1 (]: SQL status: OK in 0.007 seconds
+[0m13:45:56.860609 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.fct_league_standings"
+[0m13:45:56.860824 [debug] [Thread-1 (]: On model.brann_analytics.fct_league_standings: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.fct_league_standings"} */
+
+      drop table if exists "brann"."main"."fct_league_standings__dbt_backup" cascade
+    
+[0m13:45:56.861295 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m13:45:56.862737 [debug] [Thread-1 (]: On model.brann_analytics.fct_league_standings: Close
+[0m13:45:56.863882 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '96dae978-6c6b-4d79-a963-dd9ef6370798', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A13B1230>]}
+[0m13:45:56.864306 [info ] [Thread-1 (]: 1 of 1 OK created sql table model main.fct_league_standings .................... [[32mOK[0m in 0.08s]
+[0m13:45:56.865331 [debug] [Thread-1 (]: Finished running node model.brann_analytics.fct_league_standings
+[0m13:45:56.866714 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:45:56.866901 [debug] [MainThread]: On master: BEGIN
+[0m13:45:56.867027 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m13:45:56.867357 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:45:56.867506 [debug] [MainThread]: On master: COMMIT
+[0m13:45:56.867623 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:45:56.867729 [debug] [MainThread]: On master: COMMIT
+[0m13:45:56.867941 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:45:56.868073 [debug] [MainThread]: On master: Close
+[0m13:45:56.868270 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:45:56.868394 [debug] [MainThread]: Connection 'create_brann_main' was properly closed.
+[0m13:45:56.868492 [debug] [MainThread]: Connection 'list_brann_main' was properly closed.
+[0m13:45:56.868585 [debug] [MainThread]: Connection 'model.brann_analytics.fct_league_standings' was properly closed.
+[0m13:45:56.868715 [info ] [MainThread]: 
+[0m13:45:56.868972 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 0.16 seconds (0.16s).
+[0m13:45:56.869463 [debug] [MainThread]: Command end result
+[0m13:45:56.889170 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\manifest.json
+[0m13:45:56.891686 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\semantic_manifest.json
+[0m13:45:56.893780 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\osi_document.json
+[0m13:45:56.897813 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\run_results.json
+[0m13:45:56.898014 [info ] [MainThread]: 
+[0m13:45:56.898668 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:45:56.899087 [info ] [MainThread]: 
+[0m13:45:56.899330 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m13:45:56.899689 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- ConfigDataPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m13:45:56.900387 [debug] [MainThread]: Command `dbt run` succeeded at 13:45:56.900310 after 1.25 seconds
+[0m13:45:56.900599 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A58F0C30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A58B3F50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000190A57E13D0>]}
+[0m13:45:56.900787 [debug] [MainThread]: Flushing usage events
+[0m13:45:57.996482 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:46:24.632080 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB4036BA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB1921310>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB6A0F890>]}
+
+
+============================== 13:46:24.635063 | e09da390-1028-450e-b224-e650115fb07a ==============================
+[0m13:46:24.635063 [info ] [MainThread]: Running with dbt=1.12.3
+[0m13:46:24.635787 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\yafee\\eliteserien_text_to_sql_agent\\dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt run --select dim_teams', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'C:\\Users\\yafee\\eliteserien_text_to_sql_agent\\dbt\\logs'}
+[0m13:46:24.705326 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `data-paths` config has been renamed to `seed-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m13:46:24.706125 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'e09da390-1028-450e-b224-e650115fb07a', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB6B616E0>]}
+[0m13:46:24.790634 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e09da390-1028-450e-b224-e650115fb07a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB702A470>]}
+[0m13:46:24.838213 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e09da390-1028-450e-b224-e650115fb07a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB6B16750>]}
+[0m13:46:24.840171 [info ] [MainThread]: Registered adapter: duckdb=1.11.0
+[0m13:46:24.972015 [debug] [MainThread]: checksum: 80b00f1ba526a3c10dfbb02f3754322b76848acb57f644269a7fe34e785746b8, vars: {}, profile: brann_analytics, target: dev, version: 1.12.3
+[0m13:46:25.050261 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m13:46:25.050755 [debug] [MainThread]: Partial parsing: updated file: brann_analytics://models\marts\dim_teams.sql
+[0m13:46:25.378295 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'e09da390-1028-450e-b224-e650115fb07a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB8809220>]}
+[0m13:46:25.437623 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\manifest.json
+[0m13:46:25.440326 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\semantic_manifest.json
+[0m13:46:25.453359 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\osi_document.json
+[0m13:46:25.461766 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'e09da390-1028-450e-b224-e650115fb07a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB8A58750>]}
+[0m13:46:25.462288 [info ] [MainThread]: Found 6 models, 1 test, 13 sources, 501 macros
+[0m13:46:25.462646 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e09da390-1028-450e-b224-e650115fb07a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB8A7BEE0>]}
+[0m13:46:25.464520 [info ] [MainThread]: 
+[0m13:46:25.464943 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m13:46:25.465559 [info ] [MainThread]: 
+[0m13:46:25.466096 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m13:46:25.466883 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_brann'
+[0m13:46:25.505228 [debug] [ThreadPool]: Using duckdb connection "list_brann"
+[0m13:46:25.505553 [debug] [ThreadPool]: On list_brann: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "list_brann"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"brann"'
+    
+  
+  
+[0m13:46:25.505704 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:46:25.519082 [debug] [ThreadPool]: SQL status: OK in 0.013 seconds
+[0m13:46:25.520042 [debug] [ThreadPool]: On list_brann: Close
+[0m13:46:25.520571 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_brann, now create_brann_main)
+[0m13:46:25.520853 [debug] [ThreadPool]: Creating schema "database: "brann"
+schema: "main"
+"
+[0m13:46:25.524927 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:46:25.525126 [debug] [ThreadPool]: On create_brann_main: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "create_brann_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='brann'
+        and type != 'duckdb'
+    
+  
+[0m13:46:25.525296 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:46:25.526019 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m13:46:25.526704 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:46:25.526854 [debug] [ThreadPool]: On create_brann_main: BEGIN
+[0m13:46:25.527102 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:46:25.527240 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:46:25.527350 [debug] [ThreadPool]: On create_brann_main: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "create_brann_main"} */
+
+    
+    
+        create schema if not exists "brann"."main"
+    
+[0m13:46:25.527646 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:46:25.528019 [debug] [ThreadPool]: On create_brann_main: COMMIT
+[0m13:46:25.528156 [debug] [ThreadPool]: Using duckdb connection "create_brann_main"
+[0m13:46:25.528276 [debug] [ThreadPool]: On create_brann_main: COMMIT
+[0m13:46:25.528485 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m13:46:25.528631 [debug] [ThreadPool]: On create_brann_main: Close
+[0m13:46:25.532086 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_brann_main'
+[0m13:46:25.534943 [debug] [ThreadPool]: Using duckdb connection "list_brann_main"
+[0m13:46:25.535272 [debug] [ThreadPool]: On list_brann_main: BEGIN
+[0m13:46:25.535462 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:46:25.536074 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m13:46:25.536584 [debug] [ThreadPool]: Using duckdb connection "list_brann_main"
+[0m13:46:25.536855 [debug] [ThreadPool]: On list_brann_main: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "connection_name": "list_brann_main"} */
+select
+      'brann' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'brann'
+  
+[0m13:46:25.539615 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m13:46:25.540713 [debug] [ThreadPool]: On list_brann_main: ROLLBACK
+[0m13:46:25.541082 [debug] [ThreadPool]: On list_brann_main: Close
+[0m13:46:25.542762 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e09da390-1028-450e-b224-e650115fb07a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB8A1A150>]}
+[0m13:46:25.543105 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:46:25.543256 [debug] [MainThread]: On master: BEGIN
+[0m13:46:25.543376 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:46:25.543724 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:46:25.543874 [debug] [MainThread]: On master: COMMIT
+[0m13:46:25.543993 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:46:25.544101 [debug] [MainThread]: On master: COMMIT
+[0m13:46:25.544315 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:46:25.544457 [debug] [MainThread]: On master: Close
+[0m13:46:25.547254 [debug] [Thread-1 (]: Began running node model.brann_analytics.dim_teams
+[0m13:46:25.547589 [info ] [Thread-1 (]: 1 of 1 START sql table model main.dim_teams .................................... [RUN]
+[0m13:46:25.547998 [debug] [Thread-1 (]: Acquiring new duckdb connection 'model.brann_analytics.dim_teams'
+[0m13:46:25.548184 [debug] [Thread-1 (]: Began compiling node model.brann_analytics.dim_teams
+[0m13:46:25.552219 [debug] [Thread-1 (]: Writing injected SQL for node "model.brann_analytics.dim_teams"
+[0m13:46:25.552894 [debug] [Thread-1 (]: Began executing node model.brann_analytics.dim_teams
+[0m13:46:25.581373 [debug] [Thread-1 (]: Writing runtime sql for node "model.brann_analytics.dim_teams"
+[0m13:46:25.582866 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.dim_teams"
+[0m13:46:25.583129 [debug] [Thread-1 (]: On model.brann_analytics.dim_teams: BEGIN
+[0m13:46:25.583300 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m13:46:25.584151 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m13:46:25.584412 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.dim_teams"
+[0m13:46:25.584595 [debug] [Thread-1 (]: On model.brann_analytics.dim_teams: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.dim_teams"} */
+
+    
+
+    create  table
+      "brann"."main"."dim_teams__dbt_tmp"
+  
+    
+    as (
+      
+
+-- Canonical team names available in each Eliteserien season.
+with teams as (
+    select
+        season,
+        home_team as team_name
+    from "brann"."main"."fct_matches"
+
+    union
+
+    select
+        season,
+        away_team as team_name
+    from "brann"."main"."fct_matches"
+)
+
+select
+    distinct
+    season,
+    team_name
+from teams
+order by season, team_name
+    );
+    
+  
+[0m13:46:25.594117 [debug] [Thread-1 (]: SQL status: OK in 0.009 seconds
+[0m13:46:25.598532 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.dim_teams"
+[0m13:46:25.598802 [debug] [Thread-1 (]: On model.brann_analytics.dim_teams: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.dim_teams"} */
+alter table "brann"."main"."dim_teams__dbt_tmp" rename to "dim_teams"
+[0m13:46:25.599424 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m13:46:25.609159 [debug] [Thread-1 (]: On model.brann_analytics.dim_teams: COMMIT
+[0m13:46:25.609534 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.dim_teams"
+[0m13:46:25.609714 [debug] [Thread-1 (]: On model.brann_analytics.dim_teams: COMMIT
+[0m13:46:25.612558 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m13:46:25.615797 [debug] [Thread-1 (]: Using duckdb connection "model.brann_analytics.dim_teams"
+[0m13:46:25.616018 [debug] [Thread-1 (]: On model.brann_analytics.dim_teams: /* {"app": "dbt", "dbt_version": "1.12.3", "profile_name": "brann_analytics", "target_name": "dev", "node_id": "model.brann_analytics.dim_teams"} */
+
+      drop table if exists "brann"."main"."dim_teams__dbt_backup" cascade
+    
+[0m13:46:25.616850 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m13:46:25.618693 [debug] [Thread-1 (]: On model.brann_analytics.dim_teams: Close
+[0m13:46:25.620023 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e09da390-1028-450e-b224-e650115fb07a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB45A1230>]}
+[0m13:46:25.620466 [info ] [Thread-1 (]: 1 of 1 OK created sql table model main.dim_teams ............................... [[32mOK[0m in 0.07s]
+[0m13:46:25.621577 [debug] [Thread-1 (]: Finished running node model.brann_analytics.dim_teams
+[0m13:46:25.623012 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:46:25.623219 [debug] [MainThread]: On master: BEGIN
+[0m13:46:25.623361 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m13:46:25.623772 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:46:25.623944 [debug] [MainThread]: On master: COMMIT
+[0m13:46:25.624093 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:46:25.624221 [debug] [MainThread]: On master: COMMIT
+[0m13:46:25.624515 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m13:46:25.624715 [debug] [MainThread]: On master: Close
+[0m13:46:25.624920 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:46:25.625049 [debug] [MainThread]: Connection 'create_brann_main' was properly closed.
+[0m13:46:25.625165 [debug] [MainThread]: Connection 'list_brann_main' was properly closed.
+[0m13:46:25.625263 [debug] [MainThread]: Connection 'model.brann_analytics.dim_teams' was properly closed.
+[0m13:46:25.625408 [info ] [MainThread]: 
+[0m13:46:25.625687 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 0.16 seconds (0.16s).
+[0m13:46:25.626243 [debug] [MainThread]: Command end result
+[0m13:46:25.648800 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\manifest.json
+[0m13:46:25.651717 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\semantic_manifest.json
+[0m13:46:25.654190 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\osi_document.json
+[0m13:46:25.659037 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\yafee\eliteserien_text_to_sql_agent\dbt\target\run_results.json
+[0m13:46:25.659363 [info ] [MainThread]: 
+[0m13:46:25.659732 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:46:25.659980 [info ] [MainThread]: 
+[0m13:46:25.660199 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m13:46:25.660608 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- ConfigDataPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m13:46:25.661546 [debug] [MainThread]: Command `dbt run` succeeded at 13:46:25.661461 after 1.13 seconds
+[0m13:46:25.661835 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB04AB9D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB8A2BF50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CCB88A81D0>]}
+[0m13:46:25.662093 [debug] [MainThread]: Flushing usage events
+[0m13:46:27.929267 [debug] [MainThread]: An error was encountered while trying to flush usage events

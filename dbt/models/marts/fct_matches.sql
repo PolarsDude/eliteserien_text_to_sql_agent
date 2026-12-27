@@ -26,4 +26,9 @@ select
     snapshot_at,
     ingested_at
 from raw_eliteserien_results
+-- Keep the latest fixture when a match was replayed in the same round.
+qualify row_number() over (
+    partition by season, matchday, home_team, away_team
+    order by date desc nulls last, snapshot_at desc nulls last, ingested_at desc nulls last
+) = 1
 order by season, date, matchday

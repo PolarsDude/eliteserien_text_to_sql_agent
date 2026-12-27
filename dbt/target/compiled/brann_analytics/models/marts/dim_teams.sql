@@ -16,6 +16,7 @@ with teams as (
 )
 
 select
+    distinct
     season,
     team_name
 from teams
